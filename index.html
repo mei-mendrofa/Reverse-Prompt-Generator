@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse Prompt Generator - Kang Mei Mendrofa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 25%, #fdf4ff 60%, #fff1f2 100%);
+            min-height: 100vh;
+        }
+        /* Animasi halus untuk elemen */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-fuchsia-200 selection:text-fuchsia-900">
+
+    <!-- Navbar / Header -->
+    <header class="w-full sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Pojok Kiri Atas: Kang Mei Mendrofa -->
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 via-indigo-500 to-fuchsia-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-sky-600 via-indigo-600 to-fuchsia-600 bg-clip-text text-transparent leading-none">
+                        Kang Mei Mendrofa
+                    </h1>
+                    <p class="text-[11px] font-medium text-slate-500 mt-0.5">Reverse Prompt Generator</p>
+                </div>
+            </div>
+
+            <!-- Badge Status Offline / Tanpa API Key -->
+            <div class="flex items-center space-x-2">
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    100% Tanpa API Key
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <!-- Hero Banner -->
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                Bedah Hasil Jadi <span class="bg-gradient-to-r from-sky-500 to-fuchsia-500 bg-clip-text text-transparent">Prompt Sempurna</span>
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Tempelkan contoh teks, deskripsi gambar, atau konsep hasil AI yang Anda sukai. Aplikasi ini akan menganalisis strukturnya secara otomatis dan meracik ulang <strong>Reverse Prompt</strong> sesuai target platform AI pilihan Anda.
+            </p>
+        </div>
+
+        <!-- Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            
+            <!-- Kolom Kiri: Input & Konfigurasi -->
+            <section class="lg:col-span-6 bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-7 shadow-xl shadow-slate-200/60 border border-white">
+                <div class="flex items-center justify-between mb-4">
+                    <label for="sourceInput" class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                        <i data-lucide="file-text" class="w-4 h-4 text-indigo-500"></i>
+                        Hasil / Referensi yang Ingin di-Reverse
+                    </label>
+                    <button id="btnSample" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors">
+                        Isi Contoh
+                    </button>
+                </div>
+
+                <!-- Textarea Input -->
+                <textarea 
+                    id="sourceInput" 
+                    rows="6" 
+                    class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all resize-y"
+                    placeholder="Contoh: 'Kopi susu gula aren kekinian disajikan di gelas kaca estetis di atas meja kayu minimalis, pencahayaan pagi hari yang hangat, gaya fotografi komersial...' atau tempelkan paragraf artikel yang ingin Anda tiru gayanya."
+                ></textarea>
+
+                <!-- Pilihan Kategori Reverse -->
+                <div class="mt-6">
+                    <label class="block text-sm font-bold text-slate-800 mb-3">
+                        <span class="flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-sky-500"></i>
+                            Jenis Konten Referensi
+                        </span>
+                    </label>
+                    <div class="grid grid-cols-3 gap-2.5" id="categoryGroup">
+                        <button type="button" data-value="text" class="cat-btn active flex flex-col items-center justify-center p-3 rounded-xl border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition-all text-xs font-semibold gap-1.5">
+                            <i data-lucide="align-left" class="w-4 h-4"></i>
+                            <span>Teks / Tulisan</span>
+                        </button>
+                        <button type="button" data-value="image" class="cat-btn flex flex-col items-center justify-center p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition-all text-xs font-semibold gap-1.5">
+                            <i data-lucide="image" class="w-4 h-4"></i>
+                            <span>Gambar / Visual</span>
+                        </button>
+                        <button type="button" data-value="video" class="cat-btn flex flex-col items-center justify-center p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition-all text-xs font-semibold gap-1.5">
+                            <i data-lucide="video" class="w-4 h-4"></i>
+                            <span>Video / Skrip</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pilihan Target Platform AI -->
+                <div class="mt-6">
+                    <label for="targetPlatform" class="flex items-center gap-2 text-sm font-bold text-slate-800 mb-2">
+                        <i data-lucide="cpu" class="w-4 h-4 text-fuchsia-500"></i>
+                        Target Platform AI
+                    </label>
+                    <div class="relative">
+                        <select id="targetPlatform" class="w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 pr-10 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-fuchsia-500/40 focus:border-fuchsia-500 transition-all cursor-pointer">
+                            <optgroup label="AI Teks & Percakapan">
+                                <option value="chatgpt">ChatGPT (OpenAI)</option>
+                                <option value="gemini">Google Gemini</option>
+                                <option value="claude">Claude (Anthropic)</option>
+                            </optgroup>
+                            <optgroup label="AI Gambar & Desain">
+                                <option value="midjourney">Midjourney v6</option>
+                                <option value="dalle">DALL-E 3 / Bing Image</option>
+                                <option value="flux">Flux / Stable Diffusion</option>
+                            </optgroup>
+                            <optgroup label="AI Video & Sinematik">
+                                <option value="sora">Sora / Runway Gen-3</option>
+                            </optgroup>
+                        </select>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <!-- Opsi Tambahan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+                    <div>
+                        <label for="toneSelect" class="block text-xs font-bold text-slate-700 mb-1.5">Gaya / Nuansa Prompt</label>
+                        <select id="toneSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/40">
+                            <option value="profesional">Profesional & Terstruktur</option>
+                            <option value="kreatif">Kreatif & Imajinatif</option>
+                            <option value="ringkas">Ringkas & To The Point</option>
+                            <option value="detail">Sangat Detail & Teknis</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="langSelect" class="block text-xs font-bold text-slate-700 mb-1.5">Bahasa Output Prompt</label>
+                        <select id="langSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/40">
+                            <option value="id">Bahasa Indonesia</option>
+                            <option value="en">English (Direkomendasikan untuk Gambar)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tombol Generate -->
+                <button 
+                    id="btnGenerate" 
+                    type="button" 
+                    class="mt-7 w-full py-3.5 px-6 rounded-2xl font-bold text-white bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 hover:from-sky-600 hover:via-indigo-600 hover:to-fuchsia-600 shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/40 active:scale-[0.99] transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
+                >
+                    <i data-lucide="wand-2" class="w-5 h-5"></i>
+                    <span>Generate Reverse Prompt</span>
+                </button>
+            </section>
+
+            <!-- Kolom Kanan: Output & Hasil Analisis -->
+            <section class="lg:col-span-6 bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-7 shadow-xl shadow-slate-200/60 border border-white flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                        <i data-lucide="terminal" class="w-4 h-4 text-emerald-500"></i>
+                        Hasil Reverse Prompt
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <span id="platformBadge" class="hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                            ChatGPT
+                        </span>
+                        <button id="btnCopy" type="button" class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Salin</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Box Output Prompt -->
+                <div class="relative flex-1 min-h-[260px]">
+                    <textarea 
+                        id="outputPrompt" 
+                        readonly
+                        rows="12"
+                        class="w-full h-full min-h-[260px] rounded-2xl border border-slate-200 bg-slate-900 text-sky-100 p-4 sm:p-5 text-sm font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-400/50 resize-y"
+                        placeholder="Hasil reverse prompt yang siap digunakan akan muncul di sini..."
+                    ></textarea>
+                </div>
+
+                <!-- Panel Analisis Elemen (Otomatis muncul setelah generate) -->
+                <div id="analysisBox" class="hidden mt-5 p-4 rounded-2xl bg-gradient-to-br from-sky-50 to-fuchsia-50 border border-indigo-100 fade-in">
+                    <h4 class="text-xs font-bold text-indigo-800 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                        <i data-lucide="search-check" class="w-4 h-4"></i>
+                        Elemen Terdeteksi Otomatis
+                    </h4>
+                    <div id="analysisTags" class="flex flex-wrap gap-2">
+                        <!-- Tag hasil analisis diisi oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Tambahan -->
+                <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
+                    <span id="charCount">0 karakter</span>
+                    <button id="btnClear" type="button" class="text-rose-500 hover:text-rose-700 font-semibold flex items-center gap-1 transition-colors">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        Bersihkan
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Notifikasi Toast (Pengganti alert) -->
+        <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-sm font-medium fade-in">
+            <i id="toastIcon" data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toastMessage">Berhasil disalin!</span>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500">
+        &copy; 2026 <strong>Kang Mei Mendrofa</strong> &bull; Aplikasi Reverse Prompt Generator berjalan lokal di browser Anda tanpa API Key.
+    </footer>
+
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // State aplikasi
+        let currentCategory = 'text';
+
+        // Referensi elemen DOM
+        const sourceInput = document.getElementById('sourceInput');
+        const targetPlatform = document.getElementById('targetPlatform');
+        const toneSelect = document.getElementById('toneSelect');
+        const langSelect = document.getElementById('langSelect');
+        const outputPrompt = document.getElementById('outputPrompt');
+        const btnGenerate = document.getElementById('btnGenerate');
+        const btnCopy = document.getElementById('btnCopy');
+        const btnSample = document.getElementById('btnSample');
+        const btnClear = document.getElementById('btnClear');
+        const categoryButtons = document.querySelectorAll('.cat-btn');
+        const platformBadge = document.getElementById('platformBadge');
+        const analysisBox = document.getElementById('analysisBox');
+        const analysisTags = document.getElementById('analysisTags');
+        const charCount = document.getElementById('charCount');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // Fungsi menampilkan notifikasi Toast
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+
+        // Event klik pilihan kategori (Teks / Gambar / Video)
+        categoryButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryButtons.forEach(b => {
+                    b.classList.remove('border-indigo-500', 'bg-indigo-50', 'text-indigo-700');
+                    b.classList.add('border-slate-200', 'bg-white', 'text-slate-600');
+                });
+                btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
+                btn.classList.add('border-indigo-500', 'bg-indigo-50', 'text-indigo-700');
+                currentCategory = btn.getAttribute('data-value');
+
+                // Sesuaikan rekomendasi target platform otomatis
+                if (currentCategory === 'image') {
+                    targetPlatform.value = 'midjourney';
+                } else if (currentCategory === 'video') {
+                    targetPlatform.value = 'sora';
+                } else {
+                    targetPlatform.value = 'chatgpt';
+                }
+            });
+        });
+
+        // Isi contoh otomatis
+        btnSample.addEventListener('click', () => {
+            if (currentCategory === 'image') {
+                sourceInput.value = 'Secangkir kopi susu gula aren dingin di gelas kaca bening berembun, diletakkan di meja kayu oak estetis dengan cahaya matahari pagi menembus jendela, gaya fotografi produk komersial, latar belakang kafe blur hangat, resolusi tajam 8k.';
+            } else if (currentCategory === 'video') {
+                sourceInput.value = 'Kamera drone meluncur perlahan melewati pantai pasir putih di Nias saat matahari terbit, air laut biru jernih berombak tenang, suasana sinematik damai dengan transisi lembut ke nelayan tradisional.';
+            } else {
+                sourceInput.value = 'Tips meningkatkan produktivitas kerja dari rumah: mulai dengan rutinitas pagi 15 menit, gunakan teknik Pomodoro 25 menit fokus dan 5 menit istirahat, serta matikan notifikasi ponsel yang tidak penting agar konsentrasi tetap terjaga.';
+            }
+            showToast('Contoh referensi dimuat!');
+        });
+
+        // Ekstraksi kata kunci sederhana (berjalan lokal tanpa API Key)
+        function extractKeywords(text) {
+            const stopWords = ['yang', 'dan', 'di', 'ke', 'dari', 'dengan', 'untuk', 'pada', 'adalah', 'ini', 'itu', 'atau', 'juga', 'serta', 'agar', 'dalam', 'sebagai', 'oleh', 'bisa', 'akan', 'the', 'and', 'with', 'for', 'from', 'that'];
+            const cleaned = text.toLowerCase().replace(/[^\w\s]/g, ' ');
+            const words = cleaned.split(/\s+/).filter(w => w.length > 3 && !stopWords.includes(w));
+            return [...new Set(words)].slice(0, 6);
+        }
+
+        // Mesin Reverse Prompt Generator (Rule-based lokal)
+        btnGenerate.addEventListener('click', () => {
+            const rawText = sourceInput.value.trim();
+            if (!rawText) {
+                showToast('Silakan masukkan teks referensi terlebih dahulu.');
+                sourceInput.focus();
+                return;
+            }
+
+            const platform = targetPlatform.value;
+            const platformLabel = targetPlatform.options[targetPlatform.selectedIndex].text;
+            const tone = toneSelect.value;
+            const lang = langSelect.value;
+            const keywords = extractKeywords(rawText);
+
+            let result = '';
+
+            // 1. Format untuk AI Gambar (Midjourney, DALL-E, Flux)
+            if (['midjourney', 'dalle', 'flux'].includes(platform) || currentCategory === 'image') {
+                const styleMap = {
+                    profesional: 'commercial photography, crisp focus, studio lighting, clean composition',
+                    kreatif: 'imaginative digital art, vibrant color palette, dreamy atmosphere, artistic flair',
+                    ringkas: 'minimalist aesthetic, clean background, balanced framing',
+                    detail: 'hyper-realistic, intricate textures, shot on 85mm lens f/1.8, volumetric lighting, 8k resolution'
+                };
+                const chosenStyle = styleMap[tone];
+
+                if (platform === 'midjourney') {
+                    result = lang === 'en'
+                        ? `/imagine prompt: ${rawText}, ${chosenStyle}, ultra detailed, masterpiece --ar 16:9 --v 6.0 --style raw`
+                        : `/imagine prompt: ${rawText}. Gaya visual: ${chosenStyle}, sangat detail, pencahayaan alami --ar 16:9 --v 6.0`;
+                } else if (platform === 'dalle') {
+                    result = lang === 'en'
+                        ? `Create a high-quality image based on this description: "${rawText}". Visual direction: ${chosenStyle}. Ensure natural colors, accurate proportions, and professional framing without any text or watermark.`
+                        : `Buatkan gambar berkualitas tinggi berdasarkan deskripsi berikut: "${rawText}". Arahan visual: ${chosenStyle}. Pastikan warna tampak natural, proporsi akurat, dan komposisi profesional tanpa teks atau watermark.`;
+                } else {
+                    result = lang === 'en'
+                        ? `Positive Prompt: ${rawText}, ${chosenStyle}, photorealistic, high contrast, sharp details.\nNegative Prompt: blurry, low quality, distorted anatomy, watermark, text, oversaturated.`
+                        : `Prompt Utama: ${rawText}, ${chosenStyle}, fotorealistis, detail tajam.\nNegative Prompt: buram, kualitas rendah, distorsi, watermark, teks, warna berlebihan.`;
+                }
+            }
+            // 2. Format untuk AI Video (Sora / Runway Gen-3)
+            else if (platform === 'sora' || currentCategory === 'video') {
+                result = lang === 'en'
+                    ? `[Cinematic Video Prompt - ${platformLabel}]\nSubject & Action: ${rawText}\nCamera Movement: Smooth slow tracking shot, steady gimbal, natural depth of field.\nLighting & Mood: Golden hour natural light, ${tone} aesthetic, filmic color grading.\nQuality: 4K resolution, 24fps, fluid motion.`
+                    : `[Prompt Video Sinematik - ${platformLabel}]\nSubjek & Aksi: ${rawText}\nPergerakan Kamera: Slow tracking shot yang halus, stabil, dengan depth of field alami.\nPencahayaan & Suasana: Cahaya alami hangat, gaya ${tone}, color grading film.\nKualitas: Resolusi 4K, 24fps, gerakan mulus.`;
+            }
+            // 3. Format untuk AI Teks (ChatGPT, Gemini, Claude)
+            else {
+                if (lang === 'en') {
+                    if (platform === 'claude') {
+                        result = `<role>You are an expert content strategist and writer.</role>\n<task>Create original content that mirrors the structure, clarity, and impact of the reference below.</task>\n<reference>\n${rawText}\n</reference>\n<guidelines>\n- Tone: ${tone}\n- Key concepts to preserve: ${keywords.join(', ') || 'main topic'}\n- Make it engaging, well-structured, and ready to publish.\n</guidelines>`;
+                    } else {
+                        result = `Act as an expert content strategist and professional copywriter.\n\nTask: Analyze the style, structure, and tone of the following reference text, then create a brand new version about [INSERT YOUR NEW TOPIC]:\n\n"${rawText}"\n\nRequirements:\n1. Style & Tone: ${tone}\n2. Key Elements to Maintain: ${keywords.join(', ') || 'clarity and structure'}\n3. Format: Use clear headings/bullet points for readability.\n4. Target AI Optimization: Tailored for ${platformLabel}.`;
+                    }
+                } else {
+                    if (platform === 'claude') {
+                        result = `<peran>Anda adalah seorang penulis dan ahli strategi konten profesional.</peran>\n<tugas>Buatlah konten baru yang meniru struktur, alur, dan daya tarik dari teks referensi berikut untuk topik [MASUKKAN TOPIK BARU ANDA].</tugas>\n<referensi>\n${rawText}\n</referensi>\n<panduan>\n- Gaya bahasa: ${tone}\n- Kata kunci/elemen utama yang dipertahankan: ${keywords.join(', ') || 'pesan inti'}\n- Sajikan secara rapi, mengalir alami, dan langsung siap dipublikasikan.\n</panduan>`;
+                    } else {
+                        result = `Bertindaklah sebagai seorang ahli strategi konten dan copywriter profesional.\n\nTugas: Analisis struktur, ritme kalimat, dan gaya penulisan dari teks referensi di bawah ini. Kemudian, buatkan konten baru yang serupa untuk topik [MASUKKAN TOPIK BARU ANDA]:\n\n"${rawText}"\n\nKetentuan Output:\n1. Gaya Bahasa: ${tone}\n2. Elemen Kunci yang Wajib Dipertahankan: ${keywords.join(', ') || 'kejelasan dan struktur'}\n3. Format: Gunakan poin-poin atau paragraf pendek agar nyaman dibaca.\n4. Dioptimalkan khusus untuk: ${platformLabel}.`;
+                    }
+                }
+            }
+
+            // Tampilkan hasil ke layar
+            outputPrompt.value = result;
+            charCount.textContent = `${result.length} karakter`;
+            platformBadge.textContent = platformLabel;
+            platformBadge.classList.remove('hidden');
+
+            // Tampilkan analisis tag kata kunci
+            analysisTags.innerHTML = '';
+            const metaTags = [`Target: ${platformLabel}`, `Gaya: ${tone}`, ...keywords.map(k => `#${k}`)];
+            metaTags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'px-2.5 py-1 rounded-lg bg-white text-indigo-700 border border-indigo-200 text-xs font-semibold shadow-sm';
+                span.textContent = tag;
+                analysisTags.appendChild(span);
+            });
+            analysisBox.classList.remove('hidden');
+            showToast('Reverse Prompt berhasil dibuat!');
+        });
+
+        // Salin ke clipboard (menggunakan document.execCommand agar aman di iFrame)
+        btnCopy.addEventListener('click', () => {
+            if (!outputPrompt.value.trim()) {
+                showToast('Belum ada prompt untuk disalin.');
+                return;
+            }
+            outputPrompt.select();
+            document.execCommand('copy');
+            showToast('Prompt berhasil disalin ke clipboard!');
+        });
+
+        // Bersihkan semua input & output
+        btnClear.addEventListener('click', () => {
+            sourceInput.value = '';
+            outputPrompt.value = '';
+            charCount.textContent = '0 karakter';
+            platformBadge.classList.add('hidden');
+            analysisBox.classList.add('hidden');
+            showToast('Bidang teks telah dibersihkan.');
+        });
+    </script>
+</body>
+</html>
